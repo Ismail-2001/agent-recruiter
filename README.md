@@ -78,26 +78,35 @@ agent-recruiter is built with **FAANG-standard engineering principles** for scal
 Unlike naive implementations that process resumes sequentially, agent-recruiter utilizes **asyncio-driven massive parallelism**. 
 - **Phase 1 (Sequential):** JD Parser extracts structured requirements using GPT-4o.
 - **Phase 2 (Parallel):** Resume Screeners process dozens of resumes concurrently.
-- **Phase 3 (Parallel):** Outreach Drafters generate personalized messages in parallel.
-*Result: 5x-10x faster execution compared to sequential loops.*
+- **Phase 3 (Parallel):** GitHub Analyst performs technical signal audits.
+- **Phase 4 (Parallel):** Outreach Drafters generate personalized messages.
+- **Phase 5 (Parallel):** Interview Generator crafts candidate-specific technical evaluations.
 
-### Resilience & Observability
-- **Retry Mechanism:** Built-in exponential backoff with `tenacity` for robust LLM API interactions.
-- **OpenTelemetry:** Native support for distributed tracing and performance monitoring.
-- **Pydantic Validation:** Strict schema enforcement ensures 100% reliable JSON extraction from LLMs.
-- **Skill Normalization:** Semantic matching handles aliases (e.g., "K8s" maps to "Kubernetes").
+### 🏛️ Enterprise Hardening
+- **Managed Concurrency:** Adaptive semaphore pool prevents LLM rate-limiting (429s) during bulk sourcing.
+- **Content-Addressable Cache:** Local file-based caching with SHA-256 ensures zero-cost re-runs.
+- **Interactive Console:** Premium glassmorphic HTML reporting with tabbed modals and interview plans.
+- **Ethical Audit:** Built-in bias mitigation and opt-in "Blind Recruitment" mode for masked PII.
+- **Cloud Persistence:** Optional Supabase integration for team collaboration and sync.
 
 ---
 
 ## 🖥️ CLI Expert Edition
 
 ```bash
-# Optimized source command with parallel execution
+# Full expert pipeline with technical signal and dashboard generation
 agent-recruiter source \
-  --jd job_description.txt \
-  --resumes candidates/ \
-  --output shortlist.json \
-  --model gpt-4o \
+  --jd job.txt \
+  --resumes ./vault \
+  --github \
+  --report dashboard.html
+
+# Enable Blind Recruitment Mode for de-biased hiring
+agent-recruiter source --jd job.txt --resumes ./vault --blind
+
+# Sync local results to your Supabase Cloud instance
+agent-recruiter sync --file shortlist.json
+```
   --screener-model gpt-4o-mini \
   --verbose
 
